@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChaseGentle | Human-Centric Debt Recovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#73777e",
+                        "secondary-fixed": "#e0e3e6",
+                        "on-primary-fixed": "#001d34",
+                        "on-tertiary-fixed": "#291800",
+                        "inverse-surface": "#213145",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#abc9ec",
+                        "tertiary": "#352100",
+                        "on-tertiary-container": "#c59f68",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "primary-fixed": "#cfe5ff",
+                        "surface-container": "#e5eeff",
+                        "primary": "#022742",
+                        "tertiary-fixed": "#ffddb0",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-surface": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "secondary": "#5b5f61",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-container": "#626567",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#503608",
+                        "on-primary-container": "#8aa8c9",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#43474d",
+                        "on-primary-fixed-variant": "#2b4966",
+                        "secondary-container": "#e0e3e6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-container": "#1e3d59",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#abc9ec",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c3c7ce",
+                        "tertiary-fixed-dim": "#e9c086",
+                        "surface-dim": "#cbdbf5",
+                        "surface-tint": "#43617f",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-tertiary-fixed-variant": "#5d4214",
+                        "brand-accent": "#FF6B6B",
+                        "brand-slate": "#1E3D59",
+                        "brand-bg": "#F5F7FA"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "container-max": "1200px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F5F7FA;
+            color: #0b1c30;
+        }
+        .soft-lift {
+            box-shadow: 0px 4px 20px rgba(30, 61, 89, 0.05);
+        }
+        .coral-btn {
+            background-color: #FF6B6B;
+            transition: all 0.2s ease;
+        }
+        .coral-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+        .slate-outline {
+            border: 1px solid #1E3D59;
+            color: #1E3D59;
+        }
+        .slate-outline:hover {
+            background-color: #1E3D59;
+            color: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1E3D59;
+            box-shadow: 0 0 0 2px rgba(30, 61, 89, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .timeline-node {
+            position: relative;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            bottom: -24px;
+            width: 2px;
+            background-color: #E2E8F0;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .timeline-node:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Header / Navigation -->
+<header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="max-w-[1200px] mx-auto px-md py-base flex justify-between items-center">
+<div class="font-display-lg text-headline-sm font-bold text-primary">
+                ChaseGentle
+            </div>
+<nav class="hidden md:flex gap-md items-center">
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">Testimonials</a>
+<button class="slate-outline px-md py-2 rounded-lg font-label-md transition-all">Sign Up Free</button>
+</nav>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="py-xl px-md max-w-[1200px] mx-auto grid md:grid-cols-2 gap-xl items-center">
+<div class="space-y-md">
+<div class="inline-flex items-center px-sm py-1 bg-surface-container rounded-full text-primary font-label-md">
+                    Created for Freelancers &amp; Solopreneurs
+                </div>
+<h1 class="font-display-lg text-display-lg text-primary leading-tight">
+                    Stop Chasing Clients. <br/><span class="text-brand-accent">Get Paid Automatically.</span>
+</h1>
+<p class="text-body-lg text-secondary max-w-lg">
+                    Eliminate the awkwardness of overdue invoices. Our human-centric automation handles the follow-ups with empathy and persistence, so you can keep the relationship—and the cash.
+                </p>
+<form class="flex flex-col sm:flex-row gap-sm pt-base" id="hero-form">
+<input class="flex-1 px-md py-4 rounded-xl border border-outline-variant bg-white text-body-md" placeholder="Enter your email to reclaim your peace of mind..." required="" type="email"/>
+<button class="coral-btn text-white px-xl py-4 rounded-xl font-headline-sm whitespace-nowrap shadow-lg" onclick="track('Hero_CTA_Clicked')" type="submit">
+                        Get Paid Faster, Stress-Free
+                    </button>
+</form>
+</div>
+<div class="relative">
+<div class="bg-white rounded-2xl p-md soft-lift border border-surface-container-high relative z-10">
+<h3 class="font-headline-sm text-primary mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-accent">schedule</span>
+                        Email Sequence Timeline
+                    </h3>
+<div class="space-y-lg relative">
+<div class="timeline-node flex gap-md items-start">
+<div class="z-10 bg-green-100 text-green-700 p-2 rounded-full h-10 w-10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-sm rounded-lg border border-outline-variant/30">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-primary">Day 1: Friendly</span>
+<span class="text-xs text-green-600 font-bold uppercase tracking-wider">Soft</span>
+</div>
+<p class="text-body-sm text-secondary">"Just a quick nudge to see if you received..."</p>
+</div>
+</div>
+<div class="timeline-node flex gap-md items-start">
+<div class="z-10 bg-amber-100 text-amber-700 p-2 rounded-full h-10 w-10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">sentiment_neutral</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-sm rounded-lg border border-outline-variant/30">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-primary">Day 7: Polite</span>
+<span class="text-xs text-amber-600 font-bold uppercase tracking-wider">Firm</span>
+</div>
+<p class="text-body-sm text-secondary">"Following up on invoice #402. Payment was due..."</p>
+</div>
+</div>
+<div class="timeline-node flex gap-md items-start">
+<div class="z-10 bg-red-100 text-red-700 p-2 rounded-full h-10 w-10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">sentiment_very_dissatisfied</span>
+</div>
+<div class="flex-1 bg-surface-container-low p-sm rounded-lg border border-outline-variant/30">
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-primary">Day 14: Firm</span>
+<span class="text-xs text-red-600 font-bold uppercase tracking-wider">Strict</span>
+</div>
+<p class="text-body-sm text-secondary">"Your account is now 14 days overdue. Please remit..."</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative elements -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl -z-0"></div>
+<div class="absolute -bottom-10 -left-10 w-60 h-60 bg-brand-accent/5 rounded-full blur-3xl -z-0"></div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="bg-surface-container-lowest py-xl">
+<div class="max-w-[1200px] mx-auto px-md">
+<div class="text-center mb-xl">
+<h2 class="font-display-lg text-headline-md text-primary mb-2">Designed for the Creative Workflow</h2>
+<p class="text-secondary">Simple, powerful tools to reclaim your time.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-md">
+<!-- Smart Reminders -->
+<div class="bg-white p-md rounded-2xl soft-lift border border-surface-container-high transition-transform hover:-translate-y-1">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-base text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<h4 class="font-headline-sm text-primary mb-2">Smart Reminders</h4>
+<p class="text-body-md text-secondary leading-relaxed">
+                            Automatically scheduled sequences that trigger based on invoice age. No manual tracking required.
+                        </p>
+</div>
+<!-- Tone Control -->
+<div class="bg-white p-md rounded-2xl soft-lift border border-surface-container-high transition-transform hover:-translate-y-1">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-base text-primary">
+<span class="material-symbols-outlined">tune</span>
+</div>
+<h4 class="font-headline-sm text-primary mb-2">Tone Control</h4>
+<p class="text-body-md text-secondary leading-relaxed">
+                            Switch between 'Creative Friendly', 'Studio Professional', and 'Formal Strict' with a single slider.
+                        </p>
+</div>
+<!-- Native Ecosystem -->
+<div class="bg-white p-md rounded-2xl soft-lift border border-surface-container-high transition-transform hover:-translate-y-1">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-base text-primary">
+<span class="material-symbols-outlined">link</span>
+</div>
+<h4 class="font-headline-sm text-primary mb-2">Native Ecosystem</h4>
+<p class="text-body-md text-secondary leading-relaxed">
+                            Include payment links directly in reminders. Supporting Stripe, PayPal, and Bank Transfers natively.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Tone Escalator -->
+<section class="py-xl px-md">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-lg">
+<h2 class="font-display-lg text-headline-md text-primary mb-4">The Tone Escalator</h2>
+<p class="text-secondary">See how ChaseGentle adapts its communication as time passes.</p>
+</div>
+<div class="bg-white rounded-2xl p-lg soft-lift border border-surface-container-high">
+<div class="mb-xl px-md">
+<input class="w-full h-2 bg-secondary-container rounded-lg appearance-none cursor-pointer accent-brand-accent" id="tone-slider" max="2" min="0" step="1" type="range" value="0"/>
+<div class="flex justify-between mt-4 font-label-md text-secondary">
+<span>Day 1 (Friendly)</span>
+<span>Day 7 (Firm)</span>
+<span>Day 15+ (Strict)</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-md bg-background relative overflow-hidden transition-all duration-300" id="email-preview">
+<div class="flex items-center gap-3 mb-4 border-b border-outline-variant pb-base">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white text-xs">CG</div>
+<div class="text-sm font-label-md text-primary">To: Client@Agency.com</div>
+</div>
+<div class="text-body-md text-primary leading-relaxed min-h-[100px]" id="email-content">
+                            Hi [Client], just making sure this invoice didn't slip through the cracks! We're excited to keep moving forward with the project. Let me know if you need anything else from my side.
+                        </div>
+<!-- Status Chip -->
+<div class="absolute top-4 right-4 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase" id="tone-chip">
+                            Soft
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-xl bg-surface">
+<div class="max-w-[1200px] mx-auto px-md">
+<div class="grid md:grid-cols-2 gap-md">
+<!-- Card 1 -->
+<div class="bg-white p-lg rounded-2xl border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-brand-accent mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-primary italic mb-6 leading-relaxed">
+                                "ChaseGentle completely removed the anxiety I felt every Monday. I used to spend hours drafting 'friendly' emails. Now, I just see the payments hit my account."
+                            </p>
+</div>
+<div class="flex items-center gap-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a creative professional woman in her 30s, Sarah K., wearing a stylish minimal outfit. She is in a bright, modern design studio with clean lines and soft lighting. The mood is professional yet warm and approachable, consistent with a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE31tkjjyaUi04Kg2DSzJij1GG00XMfLXhaanB8otocIkG2ShLDstM4cQrdMVffoInBpfn850Pyi0V6zDfD5XpjElrcQl0YQAcmhStpfjk9l5bx7m_OFPM30SzsBDEgvrK9Q2bXyNzB-cQvalrR5iTz_06QjB2GbL1McmjPk9whDlpoy_AxVjUlDuyoMdakdntc2ESCj8OuRINQE4_V6vsLJXKqjbvAKAaZbPdO_TwHCmHtLv7RvG4oSnj2frKIzfiTQ7CBo885PA"/>
+<div>
+<h5 class="font-label-md text-primary">Sarah K.</h5>
+<p class="text-xs text-secondary">Independent Brand Designer</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-lg rounded-2xl border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-brand-accent mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-primary italic mb-6 leading-relaxed">
+                                "As a dev, I hate sales and debt collection. ChaseGentle feels like having a professional business manager for my solo shop. It paid for itself in the first week."
+                            </p>
+</div>
+<div class="flex items-center gap-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of James L., a software developer in his late 20s with a friendly expression. He is seated in a contemporary, minimal workspace with soft ambient lighting and some plants in the background. The aesthetic is clean, high-clarity, and modern professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA13ci2m0m_-BzcWhZ0gmvi8FXVxfKhdOUvpsvEsnah3Qo8rma4hc2AGaseqmUiMk_DZ1jh2H-B74ryhA6DUkfKfQkYQWC1mrGmWxfBXq1_3Ul6IZ_WWym8rF32hzJYI-BRox_nyPbi6emglx5K4RxNJLRhop_Kew_65YpIAgzHTqW2DnHAhbqlqkg9amXxvLDYbtHyD-DxdGVZzs1QHKhsJsW5GVa5Mkf65_G6nuHFJxpaZ2eL5rbiUGG_kM-lXJlozxkVK0Uib1U"/>
+<div>
+<h5 class="font-label-md text-primary">James L.</h5>
+<p class="text-xs text-secondary">Full-stack Developer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA -->
+<section class="py-xl">
+<div class="max-w-[1000px] mx-auto px-md">
+<div class="bg-brand-slate rounded-[2rem] p-lg md:p-xl text-center text-white overflow-hidden relative">
+<!-- Background accent -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-accent/20 rounded-full blur-3xl"></div>
+<h2 class="font-display-lg text-display-lg mb-md relative z-10">Ready to stop the awkward chase?</h2>
+<p class="text-primary-fixed-dim text-body-lg mb-lg max-w-2xl mx-auto relative z-10">
+                        Join 2,000+ freelancers who have reclaimed their peace of mind and automated their cash flow.
+                    </p>
+<form class="max-w-md mx-auto flex flex-col sm:flex-row gap-sm relative z-10" id="bottom-form">
+<input class="flex-1 px-md py-4 rounded-xl border-none bg-white/10 text-white placeholder:text-white/60 backdrop-blur-sm" placeholder="Enter your email address" required="" type="email"/>
+<button class="coral-btn text-white px-xl py-4 rounded-xl font-headline-sm whitespace-nowrap" onclick="track('Bottom_CTA_Clicked')" type="submit">
+                            Start Now
+                        </button>
+</form>
+<p class="mt-md text-xs text-secondary-fixed-dim relative z-10">Free 14-day trial. No credit card required.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-lg">
+<div class="max-w-[1200px] mx-auto px-md flex flex-col md:flex-row justify-between items-center gap-sm">
+<div class="font-display-lg text-headline-sm font-bold text-primary">
+                ChaseGentle
+            </div>
+<div class="flex gap-md text-body-sm text-secondary">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Policy</a>
+</div>
+<div class="text-body-sm text-secondary">
+                © 2024 ChaseGentle. Human-Centric Debt Recovery.
+            </div>
+</div>
+</footer>
+<!-- Success Modal -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-md bg-brand-slate/60 backdrop-blur-sm" id="success-modal">
+<div class="bg-white rounded-2xl p-xl max-w-md w-full text-center shadow-2xl scale-95 transition-transform">
+<div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-display-lg text-headline-md text-primary mb-base">Thank you!</h3>
+<p class="text-secondary text-body-md mb-lg">
+                ChaseGentle is currently in private beta. We've added you to our priority waitlist and will reach out shortly with your invitation!
+            </p>
+<button class="w-full py-4 bg-brand-slate text-white rounded-xl font-headline-sm" onclick="closeModal()">
+                Got it
+            </button>
+</div>
+</div>
+<script>
+        // Analytics Mock
+        function track(eventName) {
+            console.log(`Event Tracked: ${eventName}`);
+        }
+
+        // Form Submission Logic
+        const forms = ['hero-form', 'bottom-form'];
+        forms.forEach(id => {
+            const form = document.getElementById(id);
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    document.getElementById('success-modal').classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tone Escalator Logic
+        const slider = document.getElementById('tone-slider');
+        const emailContent = document.getElementById('email-content');
+        const toneChip = document.getElementById('tone-chip');
+        const previewContainer = document.getElementById('email-preview');
+
+        const tones = [
+            {
+                text: "Hi [Client], just making sure this invoice didn't slip through the cracks! We're excited to keep moving forward with the project. Let me know if you need anything else from my side.",
+                label: "Soft",
+                color: "bg-green-100 text-green-700"
+            },
+            {
+                text: "Hi [Client], this is a friendly reminder that your invoice is now 7 days overdue. We understand things get busy, but we'd appreciate it if you could settle the balance at your earliest convenience.",
+                label: "Firm",
+                color: "bg-amber-100 text-amber-700"
+            },
+            {
+                text: "Dear [Client], your invoice is outstanding by over two weeks. According to our records, payment was due on [Date]. Please remit the balance immediately to avoid late fees and service suspension.",
+                label: "Strict",
+                color: "bg-red-100 text-red-700"
+            }
+        ];
+
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const config = tones[val];
+            
+            track('Slider_Interacted');
+            
+            // Apply transitions
+            emailContent.style.opacity = '0';
+            setTimeout(() => {
+                emailContent.innerText = config.text;
+                emailContent.style.opacity = '1';
+                toneChip.innerText = config.label;
+                toneChip.className = `absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold uppercase transition-colors duration-300 ${config.color}`;
+            }, 150);
+        });
+
+        // Simple scroll parallax/reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
